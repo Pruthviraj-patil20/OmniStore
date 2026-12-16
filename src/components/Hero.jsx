@@ -23,7 +23,7 @@ function Hero() {
         <div className="hero-visual">
           <div className="hero-showcase">
             <img
-              src="/images/hero-headphones.jpg"
+              src={`${import.meta.env.BASE_URL}images/hero-headphones.jpg`}
               alt="Premium wireless noise-cancelling studio headphones"
               className="hero-image"
             />

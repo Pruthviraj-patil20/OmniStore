@@ -4,7 +4,7 @@ const products = [
     title: 'Sony WH-1000XM5 Headphones',
     price: 26990,
     category: 'Audio',
-    image: '/images/sony-wh1000xm5.jpg',
+    image: `${import.meta.env.BASE_URL}images/sony-wh1000xm5.jpg`,
     onSale: true,
   },
   {
@@ -12,7 +12,7 @@ const products = [
     title: 'Apple Watch Series 10',
     price: 46900,
     category: 'Wearables',
-    image: '/images/apple-watch-s10.jpg',
+    image: `${import.meta.env.BASE_URL}images/apple-watch-s10.jpg`,
     onSale: false,
   },
   {
@@ -20,7 +20,7 @@ const products = [
     title: 'MacBook Air M4',
     price: 114900,
     category: 'Laptops',
-    image: '/images/macbook-air-m4.jpg',
+    image: `${import.meta.env.BASE_URL}images/macbook-air-m4.jpg`,
     onSale: false,
   },
   {
@@ -28,7 +28,7 @@ const products = [
     title: 'Canon EOS Camera',
     price: 84990,
     category: 'Cameras',
-    image: '/images/canon-eos-camera.jpg',
+    image: `${import.meta.env.BASE_URL}images/canon-eos-camera.jpg`,
     onSale: true,
   },
   {
@@ -36,7 +36,7 @@ const products = [
     title: 'JBL Bluetooth Speaker',
     price: 9999,
     category: 'Audio',
-    image: '/images/jbl-speaker.jpg',
+    image: `${import.meta.env.BASE_URL}images/jbl-speaker.jpg`,
     onSale: true,
   },
   {
@@ -44,7 +44,7 @@ const products = [
     title: 'Mechanical Keyboard',
     price: 8499,
     category: 'Accessories',
-    image: '/images/mechanical-keyboard.jpg',
+    image: `${import.meta.env.BASE_URL}images/mechanical-keyboard.jpg`,
     onSale: false,
   },
   {
@@ -52,7 +52,7 @@ const products = [
     title: 'Logitech Wireless Mouse',
     price: 7995,
     category: 'Accessories',
-    image: '/images/logitech-mouse.jpg',
+    image: `${import.meta.env.BASE_URL}images/logitech-mouse.jpg`,
     onSale: false,
   },
   {
@@ -60,7 +60,7 @@ const products = [
     title: 'Samsung Galaxy Smartphone',
     price: 79999,
     category: 'Smartphones',
-    image: '/images/samsung-galaxy.jpg',
+    image: `${import.meta.env.BASE_URL}images/samsung-galaxy.jpg`,
     onSale: true,
   },
   {
@@ -68,7 +68,7 @@ const products = [
     title: 'Apple AirPods Pro',
     price: 24900,
     category: 'Audio',
-    image: '/images/airpods-pro.jpg',
+    image: `${import.meta.env.BASE_URL}images/airpods-pro.jpg`,
     onSale: false,
   },
   {
@@ -76,7 +76,7 @@ const products = [
     title: 'iPad Air',
     price: 59900,
     category: 'Tablets',
-    image: '/images/ipad-air.jpg',
+    image: `${import.meta.env.BASE_URL}images/ipad-air.jpg`,
     onSale: false,
   },
   {
@@ -84,7 +84,7 @@ const products = [
     title: 'Gaming Monitor',
     price: 32499,
     category: 'Monitors',
-    image: '/images/gaming-monitor.jpg',
+    image: `${import.meta.env.BASE_URL}images/gaming-monitor.jpg`,
     onSale: true,
   },
   {
@@ -92,7 +92,7 @@ const products = [
     title: 'Wireless Charger',
     price: 3499,
     category: 'Accessories',
-    image: '/images/wireless-charger.jpg',
+    image: `${import.meta.env.BASE_URL}images/wireless-charger.jpg`,
     onSale: false,
   },
 ];
