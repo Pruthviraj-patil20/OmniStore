@@ -70,6 +70,12 @@
   transition: color var(--transition-fast);
 }
 
+.nav-link-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 .nav-link::after {
   content: '';
   position: absolute;
@@ -199,6 +205,14 @@
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast);
+}
+
+.mobile-nav-link-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
 
 .mobile-nav-link:hover {

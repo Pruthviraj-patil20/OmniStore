@@ -1,14 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { ShoppingBag, X, Trash2, ArrowRight } from 'lucide-react';
+import { formatPrice } from '../utils/formatPrice';
 import CartItem from './CartItem';
 import '../styles/Cart.css';
-
-const formatINR = (amount) =>
-  amount.toLocaleString('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  });
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -169,6 +163,7 @@ function Cart({
                     onIncrease={onIncrease}
                     onDecrease={onDecrease}
                     onRemove={onRemove}
+                    onClose={onClose}
                   />
                 ))}
               </ul>
@@ -185,12 +180,12 @@ function Cart({
                 <div className="cart-summary-row">
                   <span>Subtotal</span>
                   <span className="cart-summary-value">
-                    {formatINR(totalPrice)}
+                    {formatPrice(totalPrice)}
                   </span>
                 </div>
                 <div className="cart-summary-row cart-summary-total">
                   <span>Total Amount</span>
-                  <span>{formatINR(totalPrice)}</span>
+                  <span>{formatPrice(totalPrice)}</span>
                 </div>
               </div>
 

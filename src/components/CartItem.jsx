@@ -1,29 +1,46 @@
+import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2 } from 'lucide-react';
+import { formatPrice } from '../utils/formatPrice';
+import {
+  FALLBACK_PRODUCT_IMAGE,
+  handleImageError,
+} from '../utils/imageFallback';
 import '../styles/CartItem.css';
 
-const formatINR = (amount) =>
-  amount.toLocaleString('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  });
-
-function CartItem({ item, onIncrease, onDecrease, onRemove }) {
+function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
   const { id, title, price, image, category, qty } = item;
   const itemSubtotal = price * qty;
 
   return (
     <li className="cart-item">
-      <div className="cart-item-thumb">
-        <img src={image} alt={title} className="cart-item-image" />
-      </div>
+      <Link
+        to={`/product/${id}`}
+        className="cart-item-thumb"
+        onClick={onClose}
+        aria-label={`View ${title}`}
+      >
+        <img
+          src={image || FALLBACK_PRODUCT_IMAGE}
+          alt={title}
+          className="cart-item-image"
+          onError={handleImageError}
+        />
+      </Link>
 
       <div className="cart-item-content">
         <div className="cart-item-top">
           <div className="cart-item-info">
             <span className="cart-item-category">{category}</span>
-            <h3 className="cart-item-title">{title}</h3>
-            <p className="cart-item-unit-price">{formatINR(price)} each</p>
+            <h3 className="cart-item-title">
+              <Link
+                to={`/product/${id}`}
+                className="cart-item-title-link"
+                onClick={onClose}
+              >
+                {title}
+              </Link>
+            </h3>
+            <p className="cart-item-unit-price">{formatPrice(price)} each</p>
           </div>
 
           <button
@@ -60,7 +77,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove }) {
             </button>
           </div>
 
-          <span className="cart-item-subtotal">{formatINR(itemSubtotal)}</span>
+          <span className="cart-item-subtotal">{formatPrice(itemSubtotal)}</span>
         </div>
       </div>
     </li>

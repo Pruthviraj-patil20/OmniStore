@@ -1,0 +1,25 @@
+.related-products-section {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+
+.related-products-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.related-products-title {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+  margin-bottom: 4px;
+}
+
+.related-products-subtitle {
+  font-size: 0.925rem;
+  color: var(--color-text-secondary);
+}

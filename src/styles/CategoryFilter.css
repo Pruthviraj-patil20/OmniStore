@@ -1,3 +1,9 @@
+.category-filter-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .category-filter {
   display: flex;
   align-items: center;

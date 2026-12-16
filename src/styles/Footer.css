@@ -55,6 +55,14 @@
   transition: color var(--transition-fast);
 }
 
+.footer-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
 .footer-link:hover {
   color: var(--color-primary);
 }

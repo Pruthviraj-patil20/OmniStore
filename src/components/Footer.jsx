@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import '../styles/Footer.css';
 
-function Footer() {
+function Footer({ onNavigateSection }) {
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -11,15 +12,20 @@ function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#home" className="footer-logo" aria-label="OmniStore Home">
+            <Link
+              to="/"
+              className="footer-logo"
+              aria-label="OmniStore Home"
+              onClick={() => onNavigateSection?.('top')}
+            >
               <span className="brand-mark" aria-hidden="true">
                 <span className="brand-dot" />
               </span>
               <span className="brand-name">OmniStore</span>
-            </a>
+            </Link>
             <p className="footer-description">
-              Modern electronics, smart wearables, and workspace essentials
-              curated for clarity, performance, and everyday reliability.
+              Curated lifestyle goods, modern electronics, home accents, and
+              everyday essentials built for clarity and reliability.
             </p>
           </div>
 
@@ -28,19 +34,31 @@ function Footer() {
             <nav aria-label="Footer Navigation">
               <ul className="footer-nav-list">
                 <li>
-                  <a href="#home" className="footer-link">
+                  <Link
+                    to="/"
+                    className="footer-link"
+                    onClick={() => onNavigateSection?.('top')}
+                  >
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#products" className="footer-link">
+                  <button
+                    type="button"
+                    className="footer-link footer-link-btn"
+                    onClick={() => onNavigateSection?.('products')}
+                  >
                     Products
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#deals" className="footer-link">
+                  <button
+                    type="button"
+                    className="footer-link footer-link-btn"
+                    onClick={() => onNavigateSection?.('deals')}
+                  >
                     Deals
-                  </a>
+                  </button>
                 </li>
               </ul>
             </nav>
@@ -60,7 +78,9 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="footer-copy">Copyright &copy; 2026 OmniStore. All rights reserved.</p>
+          <p className="footer-copy">
+            Copyright &copy; 2026 OmniStore. All rights reserved.
+          </p>
           <p className="footer-author">Developed by Pruthviraj Patil</p>
         </div>
       </div>

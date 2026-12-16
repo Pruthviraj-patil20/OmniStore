@@ -71,6 +71,15 @@
   word-break: break-word;
 }
 
+.cart-item-title-link {
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.cart-item-title-link:hover {
+  color: var(--color-primary);
+}
+
 .cart-item-unit-price {
   font-size: 0.8125rem;
   color: var(--color-text-secondary);

@@ -1,20 +1,26 @@
 import { SearchX } from 'lucide-react';
 import ProductCard from './ProductCard';
+import LoadingSkeleton from './LoadingSkeleton';
+import ErrorState from './ErrorState';
 import '../styles/ProductGrid.css';
 
 function ProductGrid({
   id = 'products',
   title = 'Featured Products',
-  subtitle = 'Curated everyday electronics engineered for performance, design, and durability.',
+  subtitle = 'Curated everyday products engineered for quality, design, and durability.',
   products = [],
   variant = 'default',
+  loading = false,
+  error = null,
+  onRetry = null,
+  skeletonCount = 8,
   onAddToCart,
   toolbar = null,
   onClearFilters = null,
 }) {
-  const productCountLabel = `${products.length} ${
-    products.length === 1 ? 'Product' : 'Products'
-  }`;
+  const productCountLabel = loading
+    ? 'Loading...'
+    : `${products.length} ${products.length === 1 ? 'Product' : 'Products'}`;
 
   return (
     <section
@@ -29,7 +35,7 @@ function ProductGrid({
           </div>
           <span
             className="product-count"
-            aria-label={`Showing ${productCountLabel}`}
+            aria-label={loading ? 'Loading products' : `Showing ${productCountLabel}`}
           >
             {productCountLabel}
           </span>
@@ -37,7 +43,19 @@ function ProductGrid({
 
         {toolbar && <div className="product-toolbar">{toolbar}</div>}
 
-        {products.length > 0 ? (
+        {loading ? (
+          <LoadingSkeleton
+            variant="grid"
+            count={skeletonCount}
+            label={`Loading ${title.toLowerCase()}...`}
+          />
+        ) : error ? (
+          <ErrorState
+            title="Unable to Load Products"
+            message={error}
+            onRetry={onRetry}
+          />
+        ) : products.length > 0 ? (
           <div className="product-grid">
             {products.map((product) => (
               <ProductCard

@@ -1,22 +1,26 @@
 import { ArrowRight } from 'lucide-react';
 import '../styles/Hero.css';
 
-function Hero() {
+function Hero({ onExploreProducts }) {
   return (
     <section id="home" className="hero-section">
       <div className="container hero-container">
         <div className="hero-content">
-          <span className="hero-label">Premium Tech Collection</span>
+          <span className="hero-label">Curated Modern Collection</span>
           <h1 className="hero-title">Upgrade Your Everyday.</h1>
           <p className="hero-description">
-            Discover premium technology, smart accessories and everyday
-            essentials designed for modern living.
+            Discover curated lifestyle goods, smart accessories, tech
+            essentials, and everyday favorites designed for modern living.
           </p>
           <div className="hero-actions">
-            <a href="#products" className="hero-cta">
+            <button
+              type="button"
+              className="hero-cta"
+              onClick={onExploreProducts}
+            >
               <span>Explore Products</span>
               <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-            </a>
+            </button>
           </div>
         </div>
 
@@ -24,7 +28,7 @@ function Hero() {
           <div className="hero-showcase">
             <img
               src={`${import.meta.env.BASE_URL}images/hero-headphones.jpg`}
-              alt="Premium wireless noise-cancelling studio headphones"
+              alt="OmniStore featured studio wireless headphones"
               className="hero-image"
             />
           </div>
