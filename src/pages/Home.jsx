@@ -25,7 +25,6 @@ function Home({
   onRetryDeals,
   categoriesError,
   onRetryCategories,
-  onAddToCart,
   onExploreProducts,
 }) {
   const location = useLocation();
@@ -62,7 +61,6 @@ function Home({
         loading={loading}
         error={error}
         onRetry={onRetry}
-        onAddToCart={(product) => onAddToCart(product, 1)}
         onClearFilters={onClearFilters}
         toolbar={
           <>
@@ -94,7 +92,6 @@ function Home({
         error={dealsError}
         onRetry={onRetryDeals}
         skeletonCount={4}
-        onAddToCart={(product) => onAddToCart(product, 1)}
       />
     </div>
   );

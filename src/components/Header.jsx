@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Menu, X } from 'lucide-react';
+import { useCart } from '../hooks/useCart';
 import '../styles/Header.css';
 
 const NAV_ITEMS = [
@@ -9,7 +10,8 @@ const NAV_ITEMS = [
   { label: 'Deals', target: 'deals' },
 ];
 
-function Header({ cartCount = 0, onOpenCart, onNavigateSection }) {
+function Header({ onNavigateSection }) {
+  const { totalItems: cartCount, openCart } = useCart();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isBadgeAnimating, setIsBadgeAnimating] = useState(false);
   const prevCartCountRef = useRef(cartCount);
@@ -47,9 +49,7 @@ function Header({ cartCount = 0, onOpenCart, onNavigateSection }) {
 
   const handleCartClick = () => {
     setIsMenuOpen(false);
-    if (onOpenCart) {
-      onOpenCart();
-    }
+    openCart();
   };
 
   return (

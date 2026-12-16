@@ -6,7 +6,10 @@ import Cart from './components/Cart';
 import Toast from './components/Toast';
 import Home from './pages/Home';
 import ProductDetail from './pages/ProductDetail';
+import Checkout from './pages/Checkout';
+import OrderConfirmation from './pages/OrderConfirmation';
 import NotFound from './pages/NotFound';
+import { useCart } from './hooks/useCart';
 import {
   fetchCategories,
   fetchProducts,
@@ -23,6 +26,7 @@ const CATEGORIES_ERROR_MESSAGE =
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { closeCart } = useCart();
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,11 +41,7 @@ function App() {
   const [categoryError, setCategoryError] = useState(null);
 
   const [search, setSearch] = useState('');
-  const [cart, setCart] = useState([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
 
-  const toastTimerRef = useRef(null);
   const catalogueControllerRef = useRef(null);
   const categoriesControllerRef = useRef(null);
   const categoryControllerRef = useRef(null);
@@ -128,9 +128,6 @@ function App() {
       }
       if (categoryControllerRef.current) {
         categoryControllerRef.current.abort();
-      }
-      if (toastTimerRef.current) {
-        window.clearTimeout(toastTimerRef.current);
       }
     };
   }, []);
@@ -222,84 +219,6 @@ function App() {
     loadCategoryProducts(selectedCategory);
   };
 
-  const showToast = (message) => {
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    setToastMessage(message);
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage('');
-      toastTimerRef.current = null;
-    }, 2600);
-  };
-
-  const handleDismissToast = () => {
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
-      toastTimerRef.current = null;
-    }
-    setToastMessage('');
-  };
-
-  const handleAddToCart = (product, quantityToAdd = 1) => {
-    const safeQuantity = Math.max(1, Math.floor(Number(quantityToAdd) || 1));
-
-    setCart((prevCart) => {
-      const existingItem = prevCart.find((item) => item.id === product.id);
-      if (existingItem) {
-        return prevCart.map((item) =>
-          item.id === product.id
-            ? { ...item, qty: item.qty + safeQuantity }
-            : item
-        );
-      }
-
-      return [
-        ...prevCart,
-        {
-          id: product.id,
-          title: product.title,
-          price: product.price,
-          image: product.thumbnail || product.image,
-          category: product.category,
-          qty: safeQuantity,
-        },
-      ];
-    });
-
-    showToast(
-      safeQuantity > 1
-        ? `${safeQuantity} × ${product.title} added to your cart.`
-        : `${product.title} added to your cart.`
-    );
-  };
-
-  const handleIncreaseQuantity = (id) => {
-    setCart((prevCart) =>
-      prevCart.map((item) =>
-        item.id === id ? { ...item, qty: item.qty + 1 } : item
-      )
-    );
-  };
-
-  const handleDecreaseQuantity = (id) => {
-    setCart((prevCart) =>
-      prevCart
-        .map((item) =>
-          item.id === id ? { ...item, qty: item.qty - 1 } : item
-        )
-        .filter((item) => item.qty > 0)
-    );
-  };
-
-  const handleRemoveFromCart = (id) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
-  };
-
-  const handleClearCart = () => {
-    setCart([]);
-  };
-
   const handleClearFilters = () => {
     setSearch('');
     handleSelectCategory('all');
@@ -322,7 +241,7 @@ function App() {
   };
 
   const handleStartShopping = () => {
-    setIsCartOpen(false);
+    closeCart();
     handleNavigateSection('products');
   };
 
@@ -330,12 +249,6 @@ function App() {
     handleSelectCategory(slug);
     handleNavigateSection('products');
   };
-
-  const totalItems = cart.reduce((total, item) => total + item.qty, 0);
-  const totalPrice = cart.reduce(
-    (total, item) => total + item.price * item.qty,
-    0
-  );
 
   const isAllSelected = selectedCategory === 'all';
   const activeCatalog = isAllSelected
@@ -359,11 +272,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <Header
-        cartCount={totalItems}
-        onOpenCart={() => setIsCartOpen(true)}
-        onNavigateSection={handleNavigateSection}
-      />
+      <Header onNavigateSection={handleNavigateSection} />
 
       <main className="app-main">
         <Routes>
@@ -389,7 +298,6 @@ function App() {
                 onRetryDeals={handleRetryCatalogue}
                 categoriesError={categoriesError}
                 onRetryCategories={handleRetryCategories}
-                onAddToCart={handleAddToCart}
                 onExploreProducts={() => handleNavigateSection('products')}
               />
             }
@@ -398,9 +306,24 @@ function App() {
             path="/product/:id"
             element={
               <ProductDetail
-                onAddToCart={handleAddToCart}
                 onNavigateToProducts={() => handleNavigateSection('products')}
                 onSelectCategoryAndBrowse={handleSelectCategoryAndBrowse}
+              />
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <Checkout
+                onBrowseProducts={() => handleNavigateSection('products')}
+              />
+            }
+          />
+          <Route
+            path="/order-confirmation"
+            element={
+              <OrderConfirmation
+                onContinueShopping={() => handleNavigateSection('products')}
               />
             }
           />
@@ -417,20 +340,9 @@ function App() {
 
       <Footer onNavigateSection={handleNavigateSection} />
 
-      <Cart
-        isOpen={isCartOpen}
-        cart={cart}
-        totalItems={totalItems}
-        totalPrice={totalPrice}
-        onClose={() => setIsCartOpen(false)}
-        onIncrease={handleIncreaseQuantity}
-        onDecrease={handleDecreaseQuantity}
-        onRemove={handleRemoveFromCart}
-        onClearCart={handleClearCart}
-        onStartShopping={handleStartShopping}
-      />
+      <Cart onStartShopping={handleStartShopping} />
 
-      <Toast message={toastMessage} onDismiss={handleDismissToast} />
+      <Toast />
     </div>
   );
 }

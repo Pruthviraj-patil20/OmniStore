@@ -1,24 +1,34 @@
 import { useEffect, useRef } from 'react';
-import { ShoppingBag, X, Trash2, ArrowRight } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { ShoppingBag, X, Trash2, ArrowRight, Lock } from 'lucide-react';
+import { useCart } from '../hooks/useCart';
 import { formatPrice } from '../utils/formatPrice';
 import CartItem from './CartItem';
+import CouponInput from './CouponInput';
 import '../styles/Cart.css';
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function Cart({
-  isOpen,
-  cart,
-  totalItems,
-  totalPrice,
-  onClose,
-  onIncrease,
-  onDecrease,
-  onRemove,
-  onClearCart,
-  onStartShopping,
-}) {
+function Cart({ onStartShopping }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const {
+    cart,
+    totalItems,
+    subtotal,
+    discount,
+    totalAmount,
+    appliedCoupon,
+    clearCart,
+    isCartOpen: isOpen,
+    closeCart: onClose,
+  } = useCart();
+
+  useEffect(() => {
+    onClose();
+  }, [location.pathname, onClose]);
+
   const drawerRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
@@ -95,6 +105,14 @@ function Cart({
     }
   };
 
+  const handleProceedToCheckout = () => {
+    if (cart.length === 0) {
+      return;
+    }
+    onClose();
+    navigate('/checkout');
+  };
+
   return (
     <div
       className={`cart-overlay ${isOpen ? 'is-open' : ''}`}
@@ -143,33 +161,42 @@ function Cart({
             <p className="cart-empty-description">
               Looks like you haven&apos;t added anything yet.
             </p>
-            <button
-              type="button"
-              className="cart-start-btn"
-              onClick={onStartShopping}
-            >
-              <span>Start Shopping</span>
-              <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
-            </button>
+            <div className="cart-empty-actions">
+              <button
+                type="button"
+                className="cart-start-btn"
+                onClick={onStartShopping}
+              >
+                <span>Start Shopping</span>
+                <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="cart-checkout-btn cart-checkout-btn--disabled"
+                disabled
+                aria-disabled="true"
+              >
+                <Lock size={15} strokeWidth={2} aria-hidden="true" />
+                <span>Proceed to Checkout</span>
+              </button>
+            </div>
           </div>
         ) : (
           <>
             <div className="cart-body">
               <ul className="cart-items-list">
                 {cart.map((item) => (
-                  <CartItem
-                    key={item.id}
-                    item={item}
-                    onIncrease={onIncrease}
-                    onDecrease={onDecrease}
-                    onRemove={onRemove}
-                    onClose={onClose}
-                  />
+                  <CartItem key={item.id} item={item} />
                 ))}
               </ul>
             </div>
 
             <div className="cart-footer">
+              <div className="cart-coupon-wrap">
+                <CouponInput compact />
+              </div>
+
               <div className="cart-summary">
                 <div className="cart-summary-row">
                   <span>Total Quantity</span>
@@ -180,31 +207,55 @@ function Cart({
                 <div className="cart-summary-row">
                   <span>Subtotal</span>
                   <span className="cart-summary-value">
-                    {formatPrice(totalPrice)}
+                    {formatPrice(subtotal)}
+                  </span>
+                </div>
+                <div className="cart-summary-row">
+                  <span>
+                    Discount{appliedCoupon ? ` (${appliedCoupon})` : ''}
+                  </span>
+                  <span
+                    className={`cart-summary-value ${
+                      discount > 0 ? 'cart-summary-discount' : ''
+                    }`}
+                  >
+                    {discount > 0 ? `-${formatPrice(discount)}` : formatPrice(0)}
                   </span>
                 </div>
                 <div className="cart-summary-row cart-summary-total">
                   <span>Total Amount</span>
-                  <span>{formatPrice(totalPrice)}</span>
+                  <span>{formatPrice(totalAmount)}</span>
                 </div>
               </div>
 
               <div className="cart-footer-actions">
                 <button
                   type="button"
-                  className="cart-continue-btn"
-                  onClick={onClose}
+                  className="cart-checkout-btn"
+                  onClick={handleProceedToCheckout}
+                  disabled={cart.length === 0}
                 >
-                  Continue Shopping
+                  <span>Proceed to Checkout</span>
+                  <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
                 </button>
-                <button
-                  type="button"
-                  className="cart-clear-btn"
-                  onClick={onClearCart}
-                >
-                  <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
-                  <span>Clear Cart</span>
-                </button>
+
+                <div className="cart-secondary-actions">
+                  <button
+                    type="button"
+                    className="cart-continue-btn"
+                    onClick={onClose}
+                  >
+                    Continue Shopping
+                  </button>
+                  <button
+                    type="button"
+                    className="cart-clear-btn"
+                    onClick={clearCart}
+                  >
+                    <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
+                    <span>Clear Cart</span>
+                  </button>
+                </div>
               </div>
             </div>
           </>

@@ -4,12 +4,7 @@ import ProductCard from './ProductCard';
 import LoadingSkeleton from './LoadingSkeleton';
 import '../styles/RelatedProducts.css';
 
-function RelatedProducts({
-  categorySlug,
-  categoryName,
-  currentProductId,
-  onAddToCart,
-}) {
+function RelatedProducts({ categorySlug, categoryName, currentProductId }) {
   const [relatedState, setRelatedState] = useState({
     requestKey: null,
     items: [],
@@ -80,11 +75,7 @@ function RelatedProducts({
       ) : (
         <div className="product-grid">
           {related.map((item) => (
-            <ProductCard
-              key={item.id}
-              product={item}
-              onAddToCart={onAddToCart}
-            />
+            <ProductCard key={item.id} product={item} />
           ))}
         </div>
       )}

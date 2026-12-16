@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2 } from 'lucide-react';
+import { useCart } from '../hooks/useCart';
 import { formatPrice } from '../utils/formatPrice';
 import {
   FALLBACK_PRODUCT_IMAGE,
@@ -7,7 +8,9 @@ import {
 } from '../utils/imageFallback';
 import '../styles/CartItem.css';
 
-function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
+function CartItem({ item }) {
+  const { increaseQuantity, decreaseQuantity, removeFromCart, closeCart } =
+    useCart();
   const { id, title, price, image, category, qty } = item;
   const itemSubtotal = price * qty;
 
@@ -16,7 +19,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
       <Link
         to={`/product/${id}`}
         className="cart-item-thumb"
-        onClick={onClose}
+        onClick={closeCart}
         aria-label={`View ${title}`}
       >
         <img
@@ -35,7 +38,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
               <Link
                 to={`/product/${id}`}
                 className="cart-item-title-link"
-                onClick={onClose}
+                onClick={closeCart}
               >
                 {title}
               </Link>
@@ -46,7 +49,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
           <button
             type="button"
             className="cart-item-remove"
-            onClick={() => onRemove(id)}
+            onClick={() => removeFromCart(id)}
             aria-label={`Remove ${title} from cart`}
             title="Remove item"
           >
@@ -59,7 +62,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
             <button
               type="button"
               className="qty-btn"
-              onClick={() => onDecrease(id)}
+              onClick={() => decreaseQuantity(id)}
               aria-label={`Decrease quantity of ${title}`}
             >
               <Minus size={14} strokeWidth={2.2} aria-hidden="true" />
@@ -70,7 +73,7 @@ function CartItem({ item, onIncrease, onDecrease, onRemove, onClose }) {
             <button
               type="button"
               className="qty-btn"
-              onClick={() => onIncrease(id)}
+              onClick={() => increaseQuantity(id)}
               aria-label={`Increase quantity of ${title}`}
             >
               <Plus size={14} strokeWidth={2.2} aria-hidden="true" />

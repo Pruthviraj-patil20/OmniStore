@@ -1,7 +1,10 @@
 import { CheckCircle2, X } from 'lucide-react';
+import { useCart } from '../hooks/useCart';
 import '../styles/Toast.css';
 
-function Toast({ message, onDismiss }) {
+function Toast() {
+  const { toastMessage: message, dismissToast: onDismiss } = useCart();
+
   if (!message) {
     return null;
   }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ShoppingBag, ArrowUpRight } from 'lucide-react';
+import { useCart } from '../hooks/useCart';
 import { formatPrice } from '../utils/formatPrice';
 import {
   FALLBACK_PRODUCT_IMAGE,
@@ -8,7 +9,8 @@ import {
 import StarRating from './StarRating';
 import '../styles/ProductCard.css';
 
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product }) {
+  const { addToCart } = useCart();
   const {
     id,
     title,
@@ -81,7 +83,7 @@ function ProductCard({ product, onAddToCart }) {
           <button
             type="button"
             className="add-to-cart-btn"
-            onClick={() => onAddToCart(product)}
+            onClick={() => addToCart(product, 1)}
             disabled={isOutOfStock}
             aria-label={
               isOutOfStock

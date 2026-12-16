@@ -14,6 +14,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { ApiError, fetchProductById } from '../services/productApi';
+import { useCart } from '../hooks/useCart';
 import { formatPrice } from '../utils/formatPrice';
 import ProductGallery from '../components/ProductGallery';
 import StarRating from '../components/StarRating';
@@ -38,12 +39,12 @@ function formatReviewDate(dateValue) {
 }
 
 function ProductDetail({
-  onAddToCart,
   onNavigateToProducts,
   onSelectCategoryAndBrowse,
 }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const [detailState, setDetailState] = useState({
     loadedId: null,
@@ -218,7 +219,7 @@ function ProductDetail({
     if (!product || product.stock <= 0) {
       return;
     }
-    onAddToCart(product, quantity);
+    addToCart(product, quantity);
   };
 
   if (loading) {
@@ -563,7 +564,6 @@ function ProductDetail({
           categorySlug={product.categorySlug}
           categoryName={product.category}
           currentProductId={product.id}
-          onAddToCart={(relatedProduct) => onAddToCart(relatedProduct, 1)}
         />
       </div>
     </section>

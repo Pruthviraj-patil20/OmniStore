@@ -14,7 +14,6 @@ function ProductGrid({
   error = null,
   onRetry = null,
   skeletonCount = 8,
-  onAddToCart,
   toolbar = null,
   onClearFilters = null,
 }) {
@@ -58,11 +57,7 @@ function ProductGrid({
         ) : products.length > 0 ? (
           <div className="product-grid">
             {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAddToCart={onAddToCart}
-              />
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         ) : (
