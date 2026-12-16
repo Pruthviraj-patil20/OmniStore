@@ -1,29 +1,52 @@
 # OmniStore
 
-A modern, minimal electronics e-commerce storefront built with React and Vite for the **SkillMe React Frontend Internship (Week 1)**.
+A modern, minimal electronics e-commerce storefront built with React and Vite for the **SkillMe React Frontend Internship** (Week 1 & Week 2).
 
-## Week 1 Objectives
+- **Live Website**: [https://pruthviraj-patil20.github.io/OmniStore/](https://pruthviraj-patil20.github.io/OmniStore/)
 
-- Remove starter Vite/React boilerplate and establish a clean, scalable project architecture.
-- Build modular, reusable React functional components (`Header`, `Hero`, `ProductGrid`, `ProductCard`, `Footer`).
-- Pass structured catalog data into components using React props and render lists dynamically with `.map()` and unique `key` props.
-- Design a responsive, accessible light-theme UI using pure CSS Grid, Flexbox, and custom CSS variables.
+---
 
-## Features
+## Week 1 Completed Features (Storefront Foundation)
 
-- **Sticky Navigation Header**: Custom OmniStore branding, smooth-scrolling section links (`Home`, `Products`, `Deals`), static shopping cart badge (`0`), and accessible mobile hamburger menu.
-- **Hero Showcase**: Balanced two-column hero section with entrance motion, floating product display, and smooth-scroll CTA button.
-- **Dynamic Product Grid**: Displays 12 electronic products dynamically from `src/data/products.js` with responsive CSS Grid breakpoints (4 columns on large desktop, 3 on laptop, 2 on tablet, 1 on mobile).
-- **Reusable Product Cards**: Displays high-resolution local studio product imagery (`object-fit: contain`), category label, title, INR currency formatting (`Intl` / `toLocaleString('en-IN')`), and conditional `Sale` badge.
-- **Top Deals Section**: Reuses `ProductGrid` filtered to `onSale` products for the `Deals` navigation anchor.
-- **Accessible & Motion-Aware**: Keyboard-friendly focus states, semantic landmarks, and `prefers-reduced-motion` support.
+- Clean, scalable React + Vite project architecture with separate `components/`, `styles/`, and `data/` directories.
+- **Sticky Navigation Header**: Custom OmniStore branding, smooth-scrolling section links (`Home`, `Products`, `Deals`), shopping cart trigger, and accessible mobile hamburger menu.
+- **Hero Showcase**: Two-column hero section with entrance motion, floating studio product display, and smooth-scroll CTA button.
+- **Dynamic Product Grid & Reusable Cards**: Displays 12 electronics products from `src/data/products.js` using responsive CSS Grid (4 columns on large desktop, 3 on laptop, 2 on tablet, 1 on mobile), local studio product images, INR formatting (`toLocaleString('en-IN')`), and conditional `Sale` badges.
+- **Top Deals Section**: Reuses `ProductGrid` filtered to `onSale` products.
+- **Accessible & Motion-Aware UI**: Keyboard focus styles, semantic landmarks, and `prefers-reduced-motion` support.
+
+## Week 2 Completed Features (Shopping Cart & Search with State)
+
+### Shopping Cart Functionality
+- **Immutable Cart State (`App.jsx`)**: Managed via `useState([])` with functional updates (`handleAddToCart`, `handleIncreaseQuantity`, `handleDecreaseQuantity`, `handleRemoveFromCart`, `handleClearCart`) — never mutating state directly.
+- **Add to Cart on Every Product Card**: Added a responsive, accessible Add to Cart button (available in both Featured Products and Top Deals) wired via props (`App` → `ProductGrid` → `ProductCard`).
+- **Toast Notifications (`Toast.jsx`)**: Displays a confirmation toast (e.g., `"Sony WH-1000XM5 Headphones added to your cart."`) that auto-dismisses after ~2.6 seconds.
+- **Sliding Shopping Cart Drawer (`Cart.jsx` & `CartItem.jsx`)**:
+  - Opens from the right with a semi-transparent backdrop, scrollable item list, and fixed summary footer.
+  - Displays thumbnail, title, category, unit price, `+` / `-` quantity controls, remove button, and item subtotal.
+  - Automatically increments quantity for duplicate additions and removes items when quantity reaches `0`.
+  - Calculates live item count and total INR price dynamically with `Array.prototype.reduce()`.
+  - Closes on close button click, backdrop click, `Escape` key, or `Continue Shopping`, while locking background scroll, trapping keyboard focus, and restoring focus on close.
+- **Empty Cart State**: Displays a shopping bag icon, `"Your cart is empty"`, helpful message, and a `"Start Shopping"` CTA that closes the drawer and scrolls to `#products`.
+- **Animated Live Cart Counter**: Header badge updates immediately across all cart actions with a subtle pop animation.
+
+### Live Product Search (`SearchBar.jsx`)
+- Controlled search input (`const [search, setSearch] = useState("")`) placed above the Featured Products grid.
+- Case-insensitive title matching that trims surrounding whitespace and updates results in real time without affecting the `Top Deals` section.
+- Includes a clear search button (`X`), live results counter, and a `"No products found"` empty state with a `"Clear Filters"` button.
+
+### Category Filters (`CategoryFilter.jsx`)
+- Dynamically generates pill-shaped category buttons from `src/data/products.js` including an `"All Products"` option.
+- Works seamlessly alongside live search, with horizontal scroll support on mobile devices.
+
+---
 
 ## Technology Stack
 
-- **React 19** (Functional Components & Props)
+- **React 19** (Functional Components, `useState`, `useEffect`, `useRef`, Props)
 - **Vite**
 - **JavaScript (ES6+)** & **JSX**
-- **Pure CSS3** (CSS Grid, Flexbox, Custom Properties)
+- **Pure CSS3** (CSS Grid, Flexbox, Custom Properties, Animations)
 - **Lucide React** (Icons)
 
 ## Folder Structure
@@ -35,32 +58,43 @@ omnistore/
 │   └── images/
 ├── src/
 │   ├── components/
+│   │   ├── Cart.jsx
+│   │   ├── CartItem.jsx
+│   │   ├── CategoryFilter.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Header.jsx
 │   │   ├── Hero.jsx
 │   │   ├── ProductCard.jsx
-│   │   └── ProductGrid.jsx
+│   │   ├── ProductGrid.jsx
+│   │   ├── SearchBar.jsx
+│   │   └── Toast.jsx
 │   ├── data/
 │   │   └── products.js
 │   ├── styles/
+│   │   ├── Cart.css
+│   │   ├── CartItem.css
+│   │   ├── CategoryFilter.css
 │   │   ├── Footer.css
 │   │   ├── Header.css
 │   │   ├── Hero.css
 │   │   ├── ProductCard.css
-│   │   └── ProductGrid.css
+│   │   ├── ProductGrid.css
+│   │   ├── SearchBar.css
+│   │   └── Toast.css
 │   ├── App.css
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
 ├── index.html
 ├── package.json
+├── vite.config.js
 └── README.md
 ```
 
 ## Installation Instructions
 
 ```bash
-# 1. Navigate to the project directory
+# 1. Clone or navigate to the project directory
 cd omnistore
 
 # 2. Install dependencies
@@ -85,20 +119,13 @@ npm run lint
 
 ## React Concepts Used
 
-- **Functional Components**: Clean UI building blocks separated by responsibility.
-- **Props**: Passing product objects (`product`), catalog lists (`products`), section metadata (`title`, `subtitle`, `id`), and `cartCount` cleanly from parent to child.
-- **List Rendering & Keys**: Iterating over `products` with `.map()` and assigning `key={product.id}`.
-- **Conditional Rendering**: Rendering the `Sale` badge only when `onSale` is `true` and toggling the responsive mobile menu with `useState` + `useEffect`.
-
-## Future Improvements
-
-- Interactive shopping cart state and Add-to-Cart functionality
-- Category filtering and live product search
-- Product detail modal / routing views
-- Persistent cart storage and checkout flow
+- **React `useState` & Functional Updates**: Managing `cart`, `isCartOpen`, `search`, `selectedCategory`, and `toastMessage` cleanly with immutable state updates.
+- **React Props & Lifting State Up**: Keeping shared state in `App.jsx` and passing state + event handlers down to `Header`, `SearchBar`, `CategoryFilter`, `ProductGrid`, `ProductCard`, `Cart`, `CartItem`, and `Toast`.
+- **Controlled Inputs**: Synchronizing the search input value with React state.
+- **Array `map()`, `filter()`, and `reduce()`**: Rendering product and cart lists, filtering products by search query and category, updating/removing cart items immutably, and computing live `totalItems` and `totalPrice`.
+- **Conditional Rendering & Accessibility**: Rendering sale badges, empty cart/search states, toast notifications, `Escape` key handling, focus trapping, and scroll locking.
 
 ## Author
 
 - **Author**: Pruthviraj Patil
 - **Internship**: SkillMe React Frontend Internship
-# OmniStore

@@ -140,6 +140,23 @@
   align-items: center;
   justify-content: center;
   border: 2px solid var(--color-surface);
+  transition: transform var(--transition-fast);
+}
+
+.cart-badge.is-bumping {
+  animation: cartBadgePop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cartBadgePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .menu-toggle {

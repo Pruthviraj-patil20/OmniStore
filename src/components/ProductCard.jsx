@@ -1,6 +1,7 @@
+import { ShoppingBag } from 'lucide-react';
 import '../styles/ProductCard.css';
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   const { title, price, category, image, onSale } = product;
 
   const formattedPrice = price.toLocaleString('en-IN', {
@@ -31,6 +32,15 @@ function ProductCard({ product }) {
         <div className="product-meta">
           <span className="product-price">{formattedPrice}</span>
         </div>
+        <button
+          type="button"
+          className="add-to-cart-btn"
+          onClick={() => onAddToCart(product)}
+          aria-label={`Add ${title} to cart`}
+        >
+          <ShoppingBag size={17} strokeWidth={2} aria-hidden="true" />
+          <span>Add to Cart</span>
+        </button>
       </div>
     </article>
   );

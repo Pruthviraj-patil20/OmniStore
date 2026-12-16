@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import '../styles/Header.css';
 
@@ -8,8 +8,10 @@ const NAV_LINKS = [
   { label: 'Deals', href: '#deals' },
 ];
 
-function Header({ cartCount = 0 }) {
+function Header({ cartCount = 0, onOpenCart }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isBadgeAnimating, setIsBadgeAnimating] = useState(false);
+  const prevCartCountRef = useRef(cartCount);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -22,8 +24,28 @@ function Header({ cartCount = 0 }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (prevCartCountRef.current !== cartCount) {
+      prevCartCountRef.current = cartCount;
+      setIsBadgeAnimating(true);
+
+      const timer = window.setTimeout(() => {
+        setIsBadgeAnimating(false);
+      }, 320);
+
+      return () => window.clearTimeout(timer);
+    }
+  }, [cartCount]);
+
   const handleNavClick = () => {
     setIsMenuOpen(false);
+  };
+
+  const handleCartClick = () => {
+    setIsMenuOpen(false);
+    if (onOpenCart) {
+      onOpenCart();
+    }
   };
 
   return (
@@ -52,16 +74,25 @@ function Header({ cartCount = 0 }) {
           <button
             type="button"
             className="cart-button"
-            aria-label={`Shopping cart with ${cartCount} items`}
+            onClick={handleCartClick}
+            aria-label={`Open shopping cart with ${cartCount} ${
+              cartCount === 1 ? 'item' : 'items'
+            }`}
           >
             <ShoppingBag size={20} strokeWidth={1.9} aria-hidden="true" />
-            <span className="cart-badge">{cartCount}</span>
+            <span
+              className={`cart-badge ${isBadgeAnimating ? 'is-bumping' : ''}`}
+            >
+              {cartCount}
+            </span>
           </button>
 
           <button
             type="button"
             className="menu-toggle"
-            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsMenuOpen((prev) => !prev)}
